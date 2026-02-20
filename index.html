@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <title>VR Villa - Examination</title>
+
+  <!-- A-Frame -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+
+  <!-- Your JS (optional) -->
+  <script src="js-main.js"></script>
+</head>
+
+<body>
+  <a-scene renderer="colorManagement:true; physicallyCorrectLights:true; exposure:1.2">
+
+    <!-- Assets -->
+    <a-assets timeout="10000">
+      <a-asset-item id="houseModel" src="models/villa.glb"></a-asset-item>
+
+     <a-asset-item id="pool" src="model/pool.glb"></a-asset-item>
+
+     <a-asset-item id="cyber" src="models/cyber.glb"></a-asset-item>
+
+
+
+
+
+
+
+
+        <img id="skyTex" src="assets/texture/sky.jpg">
+
+        <img id="grassTex" src="assets/texture/5816640154637110649.jpg">
+
+
+      </a-assets>
+
+      <a-sky src="#skyTex"></a-sky>
+
+      <a-plane rotation="-90 0 0" width="900" height="900" src="#grassTex" repeat="50 50" position="0 -0.2 0">
+      </a-plane>
+
+      <!-- Lights -->
+      <a-entity light="type: ambient; intensity: 0.8"></a-entity>
+      <a-entity light="type: directional; intensity: 1.2" position="3 6 2"></a-entity>
+
+      <!-- Camera rig -->
+      <a-entity id="rig" position="0 1.6 6">
+        <a-camera near="0.1" far="1000" look-controls wasd-controls="acceleration: 25"></a-camera>
+      </a-entity>
+
+      <!-- House Model -->
+      <a-entity id="houseRoot" gltf-model="#houseModel" position="0 1 -5" rotation="0 180 0" scale="1.5 1.5 1.5">
+      </a-entity>
+
+         <!-- pool-->
+      <a-entity id="houseRoot" gltf-model="#pool" position="32 -0.001 -12" rotation="0 0 0" scale="0.1 0.1 0.1">
+      </a-entity>
+
+               <!-- cyber-->
+      <a-entity id="houseRoot" gltf-model="#cyber" position="60 0.3 -0.5" rotation="0 0 0" scale="0.02 0.02 0.02">
+      </a-entity>
+
+
+
+
+
+
+      <!-- Optional ground (helps you see scale) -->
+      <a-plane rotation="-90 0 0" width="60" height="60"></a-plane>
+
+  </a-scene>
+</body>
+
+</html>
